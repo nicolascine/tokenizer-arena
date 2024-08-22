@@ -1,6 +1,11 @@
 import './styles.css'
+import { createComparisonView } from './components/comparison-view'
 
 const app = document.querySelector('#app')
+
+// state
+let currentText = ''
+let selectedTokenizers = ['cl100k', 'p50k']
 
 function init() {
   const container = document.createElement('div')
@@ -21,22 +26,28 @@ function init() {
   textarea.placeholder = 'Paste your text here...'
   textarea.rows = 6
   textarea.addEventListener('input', (e) => {
-    // TODO: wire up tokenizer comparison
-    console.log('input:', e.target.value.length, 'chars')
+    currentText = e.target.value
+    updateComparison()
   })
 
   inputSection.appendChild(textarea)
 
-  // placeholder for comparison panels
-  const compArea = document.createElement('div')
-  compArea.className = 'comparison-view'
-  compArea.innerHTML = '<p style="color:#666">Comparison will appear here...</p>'
+  // comparison
+  const compView = createComparisonView()
 
   container.appendChild(header)
   container.appendChild(inputSection)
-  container.appendChild(compArea)
+  container.appendChild(compView.element)
 
   app.appendChild(container)
+
+  // expose for updates
+  window.__compView = compView
+}
+
+function updateComparison() {
+  if (!currentText) return
+  window.__compView.update(currentText, selectedTokenizers)
 }
 
 init()
