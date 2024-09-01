@@ -55,6 +55,66 @@ textarea:focus {
   border-color: #667eea;
 }
 
+.presets-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  padding: 0.4rem 0.8rem;
+  background: #16213e;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.preset-btn:hover {
+  border-color: #667eea;
+  color: #fff;
+}
+
+/* stats */
+.stats-panel {
+  margin-bottom: 1.5rem;
+}
+
+.stats-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #16213e;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stats-panel th,
+.stats-panel td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #222;
+}
+
+.stats-panel th {
+  background: #0f3460;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.diff-indicator {
+  padding: 0.5rem 1rem;
+  background: #1a1a2e;
+  border-left: 3px solid #667eea;
+  margin-bottom: 0.75rem;
+  font-size: 14px;
+  color: #aaa;
+}
+
 /* comparison */
 .comparison-view {
   margin-top: 1rem;
