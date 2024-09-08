@@ -1,41 +1,33 @@
 # tokenizer-arena
 
-Interactive comparison tool for LLM tokenizers. Paste text, see how different tokenizers break it down.
+compare how different LLM tokenizers break down the same text, side by side.
 
-Built this because I kept wondering why GPT-4 and GPT-3.5 tokenize the same text differently, and how that affects token counts (and costs).
+built this while trying to understand why gpt-4 and gpt-3.5 tokenize differently and how that affects costs. turns out the difference is bigger than I thought, especially for non-english text.
 
-## What it does
+### run it
 
-- Side-by-side tokenization comparison
-- Color-coded token boundaries
-- Token count & compression stats
-- Preset examples for common scenarios (code, multilingual, prose)
-
-## Tokenizers supported
-
-- GPT-4 (cl100k_base)
-- GPT-3.5 (p50k_base)
-- Simple BPE (educational implementation)
-
-## Run it
-
-```bash
+```
 npm install
 npm run dev
 ```
 
-## How it works
+open localhost:5173, paste text, see tokens.
 
-Each tokenizer is wrapped in an adapter pattern so adding new ones is straightforward. The comparison view renders tokens as colored spans - overlapping boundaries get highlighted differently.
+### supported tokenizers
 
-The simple BPE implementation is there for educational purposes. It's a basic byte-pair encoding that you can step through to understand the algorithm.
+- cl100k_base (GPT-4)
+- p50k_base (GPT-3.5)
+- simple BPE (educational, byte-level)
 
-## TODO
+the simple BPE is my own implementation just to understand the algorithm. it's not useful for real tokenization but helps visualize how byte-pair encoding works at a basic level.
 
-- [ ] Add tokenizer for Llama models
-- [ ] Export comparison as image
-- [ ] Add byte-level view
+### interesting findings
 
-## Tech
+- spanish text uses ~30% more tokens than english on cl100k
+- code is surprisingly efficient to tokenize
+- JSON structure tokens are "expensive" - all those braces and colons add up
+- mixed language text is the worst case for most tokenizers
 
-Vite + vanilla JS. No framework needed for this one.
+### stack
+
+vanilla JS + vite. no framework, no build complexity. just a textarea and some DOM manipulation.
