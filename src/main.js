@@ -61,15 +61,14 @@ function init() {
 
   app.appendChild(container)
 
-  // expose for updates
-  window.__compView = compView
-  window.__stats = stats
+  window._compView = compView
+  window._stats = stats
 }
 
 function updateComparison() {
   if (!currentText) return
-  window.__compView.update(currentText, selectedTokenizers)
-  window.__stats.update(currentText, selectedTokenizers)
+  window._compView.update(currentText, selectedTokenizers)
+  window._stats.update(currentText, selectedTokenizers)
 }
 
 init()
